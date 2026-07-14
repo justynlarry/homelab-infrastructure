@@ -18,10 +18,8 @@ real production traffic for the business alongside homelab experimentation.
   Prometheus/Grafana/Alertmanager stack in
   [metric-stack](https://github.com/justynlarry/metric-stack) — watches both
   the homelab and Irin's production servers.
-- **Web hosting:** `mtg-webserver`, an Ubuntu VM on `pveBlack`, hosts a
-  mortgage website and Irin's production site.
-- **Dashboard/automation:** `heimdall`, an Ubuntu VM on `pveGreen` running
-  Heimdall, Uptime Kuma, and Ansible control.
+- **Dashboard:** `heimdall`, an Ubuntu VM on `pveGreen` running Heimdall
+  and Uptime Kuma.
 - **Irin dev/test:** `dev-test01`/`02`/`03` — Debian/Fedora/Debian VMs used as
   test servers for `irin-dev01`, running Docker containers and PostgreSQL for
   ongoing product work.
@@ -39,18 +37,15 @@ Bare-metal, separate from the homelab cluster:
 
 - `ghost02` (Dell Inspiron 5491, Arch + KDE Plasma/Sway) — daily driver.
 - A MacBook Pro A1502 being set up on Debian 13/KDE.
-- `shadow` — jump box.
 
-(Machine naming leans dark/spectral — ghost, shadow, and friends.)
+(Machine naming leans dark/spectral.)
 
 ## Network & access
 
-The homelab and Irin's production hardware sit on separate segments behind
-double NAT — homelab gear hangs off the ISP router directly, production
-hardware sits behind a second NAT'd router for isolation. No ports are
-forwarded anywhere. Everything public-facing goes out through Cloudflare
-Tunnel + Cloudflare Access; internal administration runs over a Tailscale
-mesh. Static addressing is templated through Ansible rather than hand-set.
+Homelab and production traffic are kept on separate segments, with no
+inbound ports forwarded anywhere. Public-facing access goes through
+Cloudflare Tunnel + Cloudflare Access; internal administration runs over
+a Tailscale mesh.
 
 ## Automation
 
